@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="regular">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Studio — Карточки, Типографика и Колесо Апгрейдера</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/design-kit.css" />
+</head>
+<body>
+  <canvas id="snow-bg" aria-hidden="true"></canvas>
+
+  <header class="studio-bar">
+    <div class="studio-bar-inner">
+      <div class="studio-title">
+        <div class="studio-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor"><path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.22l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.6z"/></svg>
+        </div>
+        <div>
+          <div class="studio-name">DESIGN STUDIO · v3</div>
+          <div class="studio-sub">Unbounded + Onest · 0 эмодзи · 60 FPS · Обычная и Новогодняя темы</div>
+        </div>
+      </div>
+
+      <div class="row-wrap">
+        <button class="hw-switch" id="btn-kit-theme" aria-pressed="false">
+          <span class="sw-ico">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+          </span>
+          <span>Новогодняя тема</span>
+          <span class="sw-track"><span class="sw-thumb"></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-wrap">
+    <!-- SECTION 1: PRO CONTROLS & TYPOGRAPHY (Direct Anti-Slop Upgrade) -->
+    <section class="kit-section">
+      <div class="sec-head">
+        <div>
+          <h2>Контролы, кнопки и студийная типографика</h2>
+          <p>Заменили Nunito и кодерский JetBrains Mono на студийную кириллическую пару Unbounded + Onest. Убрали все эмодзи, мутные оливковые обводки и мультяшные тени — теперь каждый элемент ощущается как дорогой аппаратный контрол.</p>
+        </div>
+      </div>
+
+      <div class="controls-showcase">
+        <div class="panel">
+          <div class="panel-label">Навигация и аппаратный тумблер (вместо «← Назад» и «⚡ Быстро: ВКЛ»)</div>
+          <div class="row-wrap">
+            <button class="ui-back">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              <span>Назад</span>
+            </button>
+
+            <button class="hw-switch" id="demo-fast-sw" aria-pressed="true">
+              <span class="sw-ico">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+              <span>Быстро</span>
+              <span class="sw-track"><span class="sw-thumb"></span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label">Мульти-открытие и баланс (табличные цифры Onest)</div>
+          <div class="row-wrap">
+            <div class="seg-rail" id="demo-seg" role="group" aria-label="Количество кейсов">
+              <button class="seg-opt">×1</button>
+              <button class="seg-opt">×2</button>
+              <button class="seg-opt active">×3</button>
+              <button class="seg-opt">×4</button>
+              <button class="seg-opt">×5</button>
+            </div>
+
+            <div class="bal-chip tnum">
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="#FACC15" aria-hidden="true"><path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.22l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.6z"/></svg>
+              <span>2 450</span>
+              <button class="bal-add" aria-label="Пополнить баланс">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label">Главные действия (контраст WCAG AA 5.4:1 — 12.6:1)</div>
+          <div class="row-wrap">
+            <button class="cta cta-gold tnum">
+              <span>Открыть кейс · 100</span>
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.22l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.6z"/></svg>
+            </button>
+            <button class="cta cta-sky">Скип</button>
+            <button class="cta cta-ghost">Демо</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FLAGSHIP UPGRADER WHEEL -->
+    <section class="kit-section">
+      <div class="sec-head">
+        <div>
+          <h2>Флагманское колесо Апгрейдера (60 FPS Canvas + Механика)</h2>
+          <p>Многослойный анодированный корпус, 60 калиброванных делений, двухслойная энергетическая дуга со светящимся кантом, живые микро-искры при вращении и металлическая стрелка с пружинной доводкой. Подвигай ползунок шанса и нажми «Тест вращения».</p>
+        </div>
+      </div>
+
+      <div style="padding:8px 0">
+        <div class="upgrader-hero-grid">
+          <!-- Input Gift Pedestal -->
+          <div class="pedestal-card">
+            <div style="font-size:12px;font-weight:600;color:var(--ink-2)">Ваша ставка</div>
+            <div class="pedestal-stage" style="--spot:rgba(56,189,248,0.28)">
+              <img src="./assets/gifts/star_trophy.png" alt="Star Trophy" />
+            </div>
+            <div class="gift-title">Star Trophy</div>
+            <div class="gift-price tnum">
+              <svg viewBox="0 0 20 20" width="13" height="13" fill="currentColor"><path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.22l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.6z"/></svg>
+              <span>140</span>
+            </div>
+          </div>
+
+          <!-- Center Precision Kinetic Wheel -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+            <div class="wheel-chassis">
+              <canvas id="hero-wheel-canvas" class="wheel-canvas"></canvas>
+              <div class="wheel-hub">
+                <div class="wheel-mult tnum" id="wheel-mult-out">×2.44</div>
+                <div class="wheel-pct tnum" id="wheel-pct-out">38.5% шанс</div>
+                <div class="wheel-dir" role="group" aria-label="Направление сектора">
+                  <button class="active" data-wdir="under">Меньше</button>
+                  <button data-wdir="over">Больше</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="width:100%;max-width:300px;display:flex;flex-direction:column;gap:10px">
+              <input class="pro-range" id="wheel-chance-slider" type="range" min="5" max="75" step="0.5" value="38.5" aria-label="Шанс улучшения" />
+              <button class="cta cta-gold" id="wheel-test-spin" style="width:100%">Тест вращения колеса</button>
+              <div id="wheel-status" style="font-size:12.5px;font-weight:600;color:var(--ink-2);text-align:center;min-height:18px">Готово к запуску</div>
+            </div>
+          </div>
+
+          <!-- Target Gift Pedestal -->
+          <div class="pedestal-card target">
+            <div style="font-size:12px;font-weight:600;color:var(--gold)">Целевой подарок</div>
+            <div class="pedestal-stage" style="--spot:rgba(250,204,21,0.34)">
+              <img src="./assets/gifts/scared_cat.png" alt="Scared Cat" />
+            </div>
+            <div class="gift-title">Scared Cat</div>
+            <div class="gift-price tnum">
+              <svg viewBox="0 0 20 20" width="13" height="13" fill="currentColor"><path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.22l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.6z"/></svg>
+              <span>310</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ALL CASE CARDS (2D Telegram Gifts + 3D Depth + Specular Light) -->
+    <section class="kit-section">
+      <div class="sec-head">
+        <div>
+          <h2>Карточки кейсов (Обычные + Новогодние)</h2>
+          <p>Наведи курсор на любую карточку — работает 3D-параллакс слоёв (главный 2D-подарок вынесен ближе к зрителю) и подвижный студийный блик. Переключи «Новогоднюю тему» в шапке, чтобы увидеть морозные кромки инея.</p>
+        </div>
+      </div>
+      <div class="cases-showcase" id="cases-showcase"></div>
+    </section>
+
+    <!-- SECTION 4: ALL GIFT CARDS (6 Rarity Materials + Holographic Foil on Mythic) -->
+    <section class="kit-section">
+      <div class="sec-head">
+        <div>
+          <h2>Карточки 2D-подарков (все 6 тиров редкости + LIVE-лента)</h2>
+          <p>Без дешёвых цветных полосок снизу: каждый тир раскрывается через материал и свет. У Legendary и Mythic (Plush Pepe, Santa Pepe, Durov's Cap) при наведении запускается CSS @property фольгированный перелив канта.</p>
+        </div>
+      </div>
+      <div class="gifts-showcase" id="gifts-showcase"></div>
+      <div style="margin-top:4px">
+        <div class="panel-label">Компактные карточки LIVE-ленты дропов</div>
+        <div class="strip-demo" id="live-strip-showcase"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: BATTLE CARDS & MINI-GAME CARDS -->
+    <section class="kit-section">
+      <div class="sec-head">
+        <div>
+          <h2>Карточки Баттлов и Тестовых мини-игр</h2>
+          <p>Чистая структура комнат PvP (1v1, 1v1v1, 2v2, Crazy) и 4 фирменных карточек мини-игр с векторной SVG-иконографикой.</p>
+        </div>
+      </div>
+      <div class="battles-showcase" id="battles-showcase"></div>
+      <div class="games-showcase" id="games-showcase"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/design-kit.js"></script>
+</body>
+</html>

@@ -1,0 +1,994 @@
+/* ============================================================================
+   DESIGN KIT v3 — ZERO-SLOP STUDIO SYSTEM
+   Fonts: Unbounded (Display / Multipliers) + Onest (UI / Tabular Numerals)
+   Zero emoji icons · Zero dark-glow halos · Zero side-tab stripes · WCAG AA
+   ============================================================================ */
+
+@property --foil-angle {
+  syntax: '<angle>';
+  initial-value: 120deg;
+  inherits: false;
+}
+
+:root {
+  --bg: #0B111E;
+  --bg-well: #080D18;
+  --surface: #121B2E;
+  --surface-2: #18243D;
+  --surface-3: #203050;
+  --line: rgba(186, 210, 245, 0.12);
+  --line-strong: rgba(186, 210, 245, 0.24);
+  --specular: rgba(255, 255, 255, 0.09);
+
+  --ink: #F8FAFC;
+  --ink-2: #9FB3D1;
+  --ink-3: #6C82A6;
+
+  --gold: #FACC15;
+  --gold-hi: #FDE047;
+  --gold-ink: #0B111E;
+
+  --sky: #0284C7;
+  --sky-hi: #38BDF8;
+  --sky-ink: #FFFFFF;
+
+  --emerald: #16A34A;
+  --emerald-hi: #22C55E;
+  --crimson: #E11D48;
+  --crimson-hi: #FB7185;
+
+  --shadow-sm: 0 4px 12px rgba(2, 6, 16, 0.36);
+  --shadow-md: 0 12px 28px rgba(2, 6, 16, 0.48);
+  --shadow-lg: 0 22px 48px rgba(2, 6, 16, 0.64);
+
+  --font-display: 'Unbounded', sans-serif;
+  --font-ui: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[data-theme="winter"] {
+  --bg: #071322;
+  --bg-well: #050E1A;
+  --surface: #0F2038;
+  --surface-2: #162D4D;
+  --surface-3: #1E3B63;
+  --line: rgba(186, 230, 253, 0.16);
+  --line-strong: rgba(186, 230, 253, 0.30);
+  --specular: rgba(224, 242, 254, 0.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+#snow-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Studio Topbar */
+.studio-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(11, 17, 30, 0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+html[data-theme="winter"] .studio-bar {
+  background: rgba(7, 19, 34, 0.88);
+}
+
+.studio-bar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.studio-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.studio-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(155deg, var(--gold-hi), #EAB308);
+  display: grid;
+  place-items: center;
+  color: var(--gold-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), var(--shadow-sm);
+}
+.studio-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.studio-sub {
+  font-size: 12px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+/* Main Canvas */
+.studio-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.kit-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.sec-head p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  max-width: 66ch;
+}
+
+/* ============================================================================
+   1. PRO CONTROLS & ANTI-SLOP UI PRIMITIVES (Zero emojis, Zero olive outlines)
+   ============================================================================ */
+
+.controls-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+}
+.panel-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 12px;
+}
+.row-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Back Button (Pro sculpted dark glass — replaces cartoonish blue rounded slab) */
+.ui-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 var(--specular), var(--shadow-sm);
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+.ui-back:hover {
+  background: linear-gradient(180deg, var(--surface-3) 0%, var(--surface-2) 100%);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.ui-back:active { transform: scale(0.97); }
+.ui-back svg { color: var(--ink-2); transition: transform 0.16s ease, color 0.16s ease; }
+.ui-back:hover svg { transform: translateX(-2px); color: var(--ink); }
+
+/* Hardware Fast-Spin Switch (Replaces muddy olive-yellow pill with emoji!) */
+.hw-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 8px 0 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-well);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+.hw-switch .sw-ico {
+  display: inline-flex;
+  color: var(--ink-3);
+  transition: color 0.18s ease;
+}
+.hw-switch .sw-track {
+  width: 36px;
+  height: 22px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.hw-switch .sw-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  transform: translateX(0);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+}
+.hw-switch[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: rgba(250, 204, 21, 0.42);
+  background: var(--surface);
+}
+.hw-switch[aria-pressed="true"] .sw-ico { color: var(--gold); }
+.hw-switch[aria-pressed="true"] .sw-track {
+  background: var(--gold);
+  border-color: var(--gold-hi);
+}
+.hw-switch[aria-pressed="true"] .sw-thumb {
+  background: var(--gold-ink);
+  transform: translateX(14px);
+}
+
+/* Segmented Selector x1..x5 */
+.seg-rail {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--bg-well);
+  border: 1px solid var(--line);
+  gap: 2px;
+}
+.seg-opt {
+  height: 32px;
+  min-width: 40px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.seg-opt:hover { color: var(--ink); }
+.seg-opt.active {
+  background: var(--surface-3);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Primary CTA Buttons (Machined Depth — zero cheap drop lip!) */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 13px;
+  border: none;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+.cta:active { transform: scale(0.98); }
+
+.cta-gold {
+  background: linear-gradient(180deg, #FDE047 0%, #F5B810 100%);
+  color: var(--gold-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(161, 98, 7, 0.45), var(--shadow-md);
+}
+.cta-gold:hover { filter: brightness(1.05); }
+
+.cta-sky {
+  background: linear-gradient(180deg, #0369A1 0%, #075985 100%);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -2px 0 rgba(7, 89, 133, 0.7), var(--shadow-md);
+}
+.cta-sky:hover { filter: brightness(1.07); }
+
+.cta-ghost {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  box-shadow: inset 0 1px 0 var(--specular);
+}
+.cta-ghost:hover { background: var(--surface-3); }
+
+/* Balance Chip */
+.bal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 5px 0 12px;
+  border-radius: 12px;
+  background: var(--bg-well);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+.bal-chip .bal-add {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(180deg, var(--gold-hi), #EAB308);
+  color: var(--gold-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* ============================================================================
+   2. HERO UPGRADER WHEEL (Multi-Layer Precision 60 FPS Kinetic Mechanism)
+   ============================================================================ */
+
+.upgrader-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+@media (min-width: 860px) {
+  .upgrader-hero-grid {
+    grid-template-columns: 1fr 340px 1fr;
+  }
+}
+
+.wheel-chassis {
+  position: relative;
+  width: 316px;
+  height: 316px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #1D2C4A 0%, #0E1728 58%, #070C16 100%);
+  border: 1px solid var(--line-strong);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.14),
+    inset 0 -10px 24px rgba(0, 0, 0, 0.65),
+    0 24px 54px rgba(2, 6, 16, 0.72);
+  display: grid;
+  place-items: center;
+}
+
+.wheel-canvas {
+  position: absolute;
+  inset: 0;
+  width: 316px;
+  height: 316px;
+}
+
+.wheel-hub {
+  position: relative;
+  z-index: 4;
+  width: 174px;
+  height: 174px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 24%, #1A2844 0%, #0C1424 72%, #070C17 100%);
+  border: 1px solid rgba(186, 210, 245, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 26px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+}
+
+.wheel-mult {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.wheel-pct {
+  margin-top: 4px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--emerald-hi);
+}
+
+.wheel-dir {
+  margin-top: 10px;
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--bg-well);
+  border: 1px solid var(--line);
+}
+.wheel-dir button {
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.wheel-dir button.active {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+.pedestal-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: inset 0 1px 0 var(--specular), var(--shadow-md);
+  overflow: hidden;
+}
+.pedestal-card.target {
+  border-color: rgba(250, 204, 21, 0.34);
+}
+.pedestal-stage {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+  margin: 8px 0;
+}
+.pedestal-stage::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--spot, rgba(56, 189, 248, 0.28)), transparent 70%);
+}
+.pedestal-stage img {
+  position: relative;
+  z-index: 2;
+  width: 98px;
+  height: 98px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.5));
+}
+
+/* ============================================================================
+   3. PRO CASE CARDS (Interactive 3D Depth + Pointer-Tracked Specular Light)
+   ============================================================================ */
+
+.cases-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 16px;
+}
+
+.pro-case {
+  position: relative;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  box-shadow: inset 0 1px 0 var(--specular), var(--shadow-md);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+  overflow: hidden;
+}
+.pro-case:hover {
+  border-color: var(--line-strong);
+}
+
+/* Pointer-tracked subtle studio light reflection */
+.pro-case::before,
+.pro-gift::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 35%),
+    rgba(255, 255, 255, 0.12),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+.pro-case:hover::before,
+.pro-gift:hover::before {
+  opacity: 1;
+}
+
+.pro-case-canvas {
+  position: relative;
+  height: 152px;
+  border-radius: 13px;
+  background-color: var(--bg-well);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.pro-case-spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pro-case-badge {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgba(8, 13, 24, 0.82);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pro-case-hero {
+  position: relative;
+  z-index: 3;
+  width: 94px;
+  height: 94px;
+  object-fit: contain;
+  transform: translateZ(26px);
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.55));
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pro-case:hover .pro-case-hero {
+  transform: translateZ(36px) scale(1.07) translateY(-3px);
+}
+
+.pro-case-side {
+  position: absolute;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  opacity: 0.88;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pro-case-side.s0 { top: 14px; right: 12px; transform: rotate(10deg) translateZ(12px); }
+.pro-case-side.s1 { bottom: 10px; left: 12px; transform: rotate(-10deg) translateZ(12px); }
+.pro-case-side.s2 { bottom: 10px; right: 14px; transform: rotate(8deg) translateZ(10px); }
+.pro-case:hover .pro-case-side.s0 { transform: rotate(15deg) translate(3px, -3px) translateZ(18px); }
+.pro-case:hover .pro-case-side.s1 { transform: rotate(-15deg) translate(-3px, 2px) translateZ(18px); }
+
+/* Delicate Winter Frost SVG Top Rim (Only in winter theme!) */
+.frost-rim {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  z-index: 6;
+  pointer-events: none;
+}
+html[data-theme="winter"] .frost-rim { display: block; }
+
+.pro-case-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+}
+.pro-case-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.price-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--gold-hi), #EAB308);
+  color: var(--gold-ink);
+  font-size: 13.5px;
+  font-weight: 800;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   4. GIFT CARDS (All 6 Rarity Materials — ZERO side-tab stripes!)
+   ============================================================================ */
+
+.gifts-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.pro-gift {
+  position: relative;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--r-border, var(--line));
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform-style: preserve-3d;
+  box-shadow: inset 0 1px 0 var(--specular), var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+}
+
+/* Legendary & Mythic foil border using CSS @property (activates on hover!) */
+.pro-gift.tier-mythic,
+.pro-gift.tier-legendary {
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(var(--foil-angle), var(--r-accent), rgba(255, 255, 255, 0.55), var(--r-accent-2, var(--r-accent))) border-box;
+  border: 1.5px solid transparent;
+}
+.pro-gift.tier-mythic:hover,
+.pro-gift.tier-legendary:hover {
+  animation: foilRotate 2.4s linear infinite;
+}
+@keyframes foilRotate {
+  to { --foil-angle: 480deg; }
+}
+
+.gift-top-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 3;
+}
+.rarity-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--r-pill-bg);
+  color: var(--r-pill-ink);
+}
+.gift-stage {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  display: grid;
+  place-items: center;
+  margin: 4px 0 8px;
+  transform-style: preserve-3d;
+}
+.gift-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--r-spot), transparent 68%);
+}
+.gift-stage img {
+  position: relative;
+  z-index: 2;
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  transform: translateZ(22px);
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.5));
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pro-gift:hover .gift-stage img {
+  transform: translateZ(32px) scale(1.08);
+}
+
+.gift-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.gift-sub {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.gift-price {
+  margin-top: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* ============================================================================
+   5. COMPACT LIVE-DROP CARDS & ROULETTE CARDS
+   ============================================================================ */
+
+.strip-demo {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px 2px 10px;
+}
+
+.pro-live-card {
+  flex-shrink: 0;
+  width: 168px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--r-border);
+  padding: 8px 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: inset 0 1px 0 var(--specular);
+}
+.pro-live-card img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.pro-live-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pro-live-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pro-live-user {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================================
+   6. BATTLE CARDS & MINI-GAME CARDS (Clean Architectural Grid)
+   ============================================================================ */
+
+.battles-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 14px;
+}
+
+.pro-battle {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: inset 0 1px 0 var(--specular), var(--shadow-md);
+}
+.pro-battle-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.tag-row { display: flex; gap: 6px; align-items: center; }
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.meta-pill.crazy {
+  background: rgba(225, 29, 72, 0.16);
+  border-color: rgba(251, 113, 133, 0.4);
+  color: #FDA4AF;
+}
+
+.battle-strip-cases {
+  display: flex;
+  gap: 8px;
+  background: var(--bg-well);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 8px;
+  overflow-x: auto;
+}
+.b-case-chip {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.b-case-chip img { width: 28px; height: 28px; object-fit: contain; }
+
+/* Mini-Game Cards */
+.games-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.pro-game-card {
+  position: relative;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 176px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 var(--specular), var(--shadow-md);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+}
+.pro-game-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+}
+.pro-game-glow {
+  position: absolute;
+  right: -24px;
+  bottom: -24px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.pro-game-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--bg-well);
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  color: var(--g-col);
+  margin-bottom: 14px;
+}
+.pro-game-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.pro-game-desc {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-top: 4px;
+}
+.pro-game-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald-hi);
+  margin-right: 5px;
+}
+
+/* Range Input */
+.pro-range {
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--bg-well);
+  accent-color: var(--gold);
+  cursor: pointer;
+}

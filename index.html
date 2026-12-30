@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="regular" data-view="mobile">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B111E" />
+  <title>STARBOX — Telegram Gifts Cases, Upgrade, Battles &amp; Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="./css/styles.css?v=3" />
+</head>
+<body>
+  <!-- Ambient 60 FPS Canvas (Subtle Stars / Winter Snowfall) -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="stage-outer">
+    <div id="app-shell" class="app-shell">
+      <!-- Sticky Topbar (Zero Emojis · Studio Typography) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="brand-btn" id="btn-home" aria-label="На главную">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.22l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.6z"/></svg>
+            </span>
+            <span class="brand-text">STAR<span>BOX</span></span>
+          </button>
+          <span class="online-pill" title="Игроков онлайн">
+            <span class="status-dot"></span>
+            <span id="online-count" class="tnum">4 286</span>
+          </span>
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-btn" id="btn-theme" aria-label="Новогодняя тема" aria-pressed="false" title="Обычная / Новогодняя тема">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+          </button>
+          <button class="icon-btn desktop-only-btn" id="btn-viewmode" aria-label="Переключить вид: Телефон / Десктоп" title="Вид: Телефон TMA / Десктоп">
+            <span id="view-icon"></span>
+          </button>
+          <button class="icon-btn" id="btn-sound" aria-label="Звук" title="Звук">
+            <span id="sound-icon"></span>
+          </button>
+          <div class="bal-chip tnum" id="btn-topup" role="button" tabindex="0" aria-label="Пополнить баланс">
+            <svg viewBox="0 0 20 20" width="13" height="13" fill="#FACC15" aria-hidden="true"><path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.22l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.6z"/></svg>
+            <span id="balance-val">2 500</span>
+            <span class="bal-add" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Live Drop Strip (Design v3 Clean Compact Cards) -->
+      <section class="live-bar" aria-label="Последние выигрыши">
+        <div class="live-tag">
+          <span class="status-dot"></span>
+          <span>LIVE</span>
+        </div>
+        <div class="live-track" id="live-track"></div>
+        <button class="live-pause" id="btn-live-pause" aria-label="Пауза ленты"></button>
+      </section>
+
+      <!-- Main Screen Mount -->
+      <main id="main-view" class="main-view"></main>
+
+      <!-- Floating Bottom Navigation (Frost-rimmed in Winter mode) -->
+      <nav class="bottom-nav" aria-label="Основная навигация">
+        <svg class="frost-rim nav-frost" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 H240 V4 C210 10, 178 3, 148 8 C118 12, 86 3, 56 8 C30 11, 14 5, 0 7 Z" fill="rgba(224,242,254,0.85)"/>
+        </svg>
+        <button class="nav-item active" data-tab="cases">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <span>Кейсы</span>
+        </button>
+        <button class="nav-item" data-tab="games">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg>
+          <span>Игры</span>
+        </button>
+        <button class="nav-item" data-tab="upgrade">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16V8"/><path d="M8.5 11.5L12 8l3.5 3.5"/></svg>
+          <span>Апгрейд</span>
+        </button>
+        <button class="nav-item" data-tab="battles">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4"/></svg>
+          <span>Баттлы</span>
+        </button>
+        <button class="nav-item" data-tab="bag">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Инвентарь</span>
+          <span class="nav-badge tnum" id="bag-count">2</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Foreground 60 FPS Fireworks Canvas -->
+  <canvas id="fg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Modals & 3D Rare Drop Reveal -->
+  <div id="modal-root" class="modal-root" aria-hidden="true"></div>
+
+  <!-- Toasts -->
+  <div id="toast-root" class="toast-root"></div>
+
+  <script type="module" src="./js/app.js?v=3"></script>
+</body>
+</html>
